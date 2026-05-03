@@ -1,0 +1,127 @@
+HTML
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Affiliate Hub</title>
+
+<style>
+body { font-family: Arial; margin:0; background:#111; color:white; }
+
+header {
+  background:green;
+  padding:15px;
+  text-align:center;
+}
+
+.container { padding:15px; }
+
+/* CATEGORY BUTTONS */
+.category {
+  background:#222;
+  padding:20px;
+  margin:10px 0;
+  text-align:center;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+/* PRODUCTS */
+.box {
+  background:#222;
+  padding:10px;
+  margin:10px 0;
+  border-radius:8px;
+}
+
+button {
+  padding:10px;
+  background:green;
+  color:white;
+  border:none;
+  width:100%;
+  margin-top:5px;
+}
+
+.hidden { display:none; }
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>🚀 Affiliate Hub</h2>
+</header>
+
+<div class="container">
+
+<!-- HOME -->
+<div id="home">
+
+<div class="category" onclick="showSection('products')">🛒 Products</div>
+<div class="category" onclick="showSection('travel')">✈️ Travel</div>
+<div class="category" onclick="showSection('digital')">💻 Digital</div>
+
+</div>
+
+<!-- PRODUCTS -->
+<div id="products" class="hidden">
+<h3>Products</h3>
+
+<div class="box">
+<h4>Smart Watch</h4>
+<button onclick="go('https://your-affiliate-link.com/product')">Buy</button>
+</div>
+
+<button onclick="goHome()">⬅ Back</button>
+</div>
+
+<!-- TRAVEL -->
+<div id="travel" class="hidden">
+<h3>Travel Deals</h3>
+
+<div class="box">
+<h4>Book Hotel</h4>
+<button onclick="go('https://your-affiliate-link.com/hotel')">Book Now</button>
+</div>
+
+<button onclick="goHome()">⬅ Back</button>
+</div>
+
+<!-- DIGITAL -->
+<div id="digital" class="hidden">
+<h3>Digital Products</h3>
+
+<div class="box">
+<h4>Online Course</h4>
+<button onclick="go('https://your-affiliate-link.com/course')">Buy Course</button>
+</div>
+
+<button onclick="goHome()">⬅ Back</button>
+</div>
+
+</div>
+
+<script>
+// SHOW SECTION
+function showSection(id){
+  document.getElementById("home").style.display = "none";
+  document.getElementById(id).style.display = "block";
+}
+
+// BACK HOME
+function goHome(){
+  document.getElementById("home").style.display = "block";
+  document.getElementById("products").style.display = "none";
+  document.getElementById("travel").style.display = "none";
+  document.getElementById("digital").style.display = "none";
+}
+
+// GO TO LINK
+function go(link){
+  window.location.href = link;
+}
+</script>
+
+</body>
+</html>
